@@ -97,7 +97,7 @@ Firefox is the default browser. Add `-Dselenide.browser=chrome` to use Chrome.
 ### Preparation
 
 - Verify:
-  - The consuming repos use the latest SNAPSHOT. To be sure, run the [raise version job][raise-version-job] providing the current SNAPSHOT.
+  - The consuming repos use the latest SNAPSHOT.
   - Renovate dependencies are accurate; especially jersey-client must be in sync with the current core!
 - Create a release branch if it does not exist yet (e.g. `release/13.2`).
 
@@ -143,4 +143,3 @@ The Apache License, Version 2.0
 [release-build]: https://jenkins.ivyteam.io/job/web-tester_release/
 [axon-ivy-nexus]: https://nexus.axonivy.com/
 [github-releases]: https://github.com/axonivy/web-tester/releases
-[raise-version-job]: https://jenkins.ivyteam.io/view/jobs/job/github-repo-manager_raise-web-tester-version/job/master/
