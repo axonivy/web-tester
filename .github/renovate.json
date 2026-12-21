@@ -7,7 +7,7 @@
   "packageRules": [
     {
       "matchBaseBranches": [
-        "master"
+        "main"
       ],
       "matchDepTypes": [
         "build",
