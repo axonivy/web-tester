@@ -4,13 +4,15 @@ set -euo pipefail
 newVersion=$1
 currentVersion=$(mvn -N -q -DforceStdout help:evaluate -Dexpression=project.version)
 
+echo "Raising the test aggregator and fixture to $newVersion"
+mvn -B -N -f pom.test.xml versions:set versions:commit -DnewVersion="$newVersion"
+mvn -B -f web-tester-fixture/pom.xml versions:set versions:commit -DnewVersion="$newVersion"
+
 echo "Raising version and all submodules of pom.xml to $newVersion"
 mvn -B versions:set versions:commit -DnewVersion="$newVersion" -DprocessAllModules
 
-echo "Fixing versions in other modules to $newVersion"
+echo "Updating the parent version in pom.test.xml to $newVersion"
 sed -i -E "/<parent>/,/<\/parent>/s/<version>[^<]*<\/version>/<version>$newVersion<\/version>/" pom.test.xml
-mvn -B -f pom.test.xml versions:set versions:commit -DnewVersion="$newVersion"
-mvn -B -f web-tester-fixture/pom.xml versions:set versions:commit -DnewVersion="$newVersion"
 
 IFS=. read -r newMajor newMinor _ <<< "$newVersion"
 IFS=. read -r currentMajor currentMinor _ <<< "$currentVersion"
