@@ -23,7 +23,7 @@ jobs:
           version=${version%-SNAPSHOT}
           printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
 
-      - uses: release-drafter/release-drafter@v7
+      - uses: release-drafter/release-drafter@v8
         with:
           config-name: release-drafter.yml
           commitish: ${{ github.ref_name }}
